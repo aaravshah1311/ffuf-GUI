@@ -1,101 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
+# ffuf-GUI
 
-<h1 align="center">ffuf-GUI</h1><br>
+### A browser-based fuzzing tool inspired by ffuf
+
 <p align="center">
-    <img src="https://img.shields.io/badge/Version-1.0-green?style=for-the-badge"><br>
-    <img src="https://img.shields.io/badge/Written%20In-HTML-blue?style=flat-square">
-    <img src="https://img.shields.io/badge/Written%20In-CSS-blue?style=flat-square">
-    <img src="https://img.shields.io/badge/Written%20In-JS-blue?style=flat-square"><br>
-    <img src="https://img.shields.io/badge/Author-AaravShah-purple?style=flat-square">
-</p></body></html>
-ffuf-GUI is a web-based fuzzing tool inspired by ffuf, designed for penetration testing and security assessments. It provides a user-friendly interface to automate fuzzing tasks directly from a browser, supporting GET, POST, and custom header injections. With real-time results, response filtering, and exportable reports, WebFuzz is an efficient tool for security researchers and ethical hackers. 🚀
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge" alt="Status" />
+</p>
 
-# 📜 Description
+ffuf-GUI is a client-side fuzzing tool inspired by [ffuf](https://github.com/ffuf/ffuf). It gives you a small web interface for injecting payloads into a URL pattern and reviewing the responses — no CLI, no server-side component, just open the page and start fuzzing.
 
-📝 ffuf-GUI is a web-based fuzzing tool inspired by ffuf. It provides a user-friendly interface to perform fuzzing tasks for penetration testing and security assessments directly from a web browser.
+Use it for authorized penetration testing, bug-bounty recon, and security assessments.
 
-## ✨ Features
+## Overview
 
-✅ Web-Based Interface - No need for CLI, perform fuzzing through a web browser.
+You provide a URL pattern containing the `$AP` placeholder, pick a wordlist, and ffuf-GUI substitutes each word into the placeholder and requests the resulting URL. Every status code is listed as it comes back, with `200` and `403` responses called out separately so interesting endpoints are easy to spot.
 
-✅ Custom Wordlists - Upload your own wordlists or use default ones.
+Everything runs in the browser with plain HTML, CSS, and JavaScript.
 
-✅ Multiple Attack Modes - Supports GET, POST, and custom header injections.
+## Features
 
-✅ Real-Time Results - Displays live results in a structured format.
+- **Browser-based workflow** — no CLI to install; open the page and run a fuzz.
+- **`$AP` payload injection** — place the placeholder anywhere in the URL, e.g. `https://$AP.example.com` or `https://example.com/$AP`.
+- **Flexible wordlists** — type a wordlist directly, upload a `.txt` file (one entry per line), or use the bundled default list. The selector offers `sublist`, `phplist`, and `supperlist`; the repository ships `phplist.txt`.
+- **Live results** — responses are rendered as they arrive, showing status codes and status text.
+- **Focused findings** — `200` and `403` responses are highlighted separately from the full result list.
+- **Run control** — start and stop a scan, with progress and error feedback in the page.
+- **Cross-platform** — works in any modern browser on Linux, Windows, macOS, or Android.
 
-✅ Response Filtering - Filter responses based on status codes, content length, and keywords.
+## Tech Stack
 
-✅ Concurrency Control - Adjust the number of concurrent requests for better performance.
+| Layer | Technology |
+|-------|------------|
+| Markup | HTML5 (`FUZZ.html`) |
+| Styling | CSS3 (`style.css`) |
+| Logic | Vanilla JavaScript (`script.js`, `fetch` API) |
+| Wordlists | Plain-text lists (bundled `phplist.txt`) |
 
-✅ Exportable Results - Save results in various formats like JSON, CSV, or plain text.
+No build step, framework, or backend is required.
 
-✅ Cross-Platform - Works on Linux, Windows, Mac, and Android (via browser).
+## Getting Started
 
-## 🔧 Installation
+### Prerequisites
 
-📌 Clone this repository
+- A modern web browser (Chrome, Firefox, Edge, Safari, etc.).
+- Optional: Python, Node.js, or any static file server if you prefer serving the page over HTTP instead of opening it directly.
 
- ```git clone https://github.com/Ap1311/ffuf-GUI.git```
+### Installation
 
-📌 Enter the directory
+```bash
+git clone https://github.com/aaravshah1311/ffuf-GUI.git
+cd ffuf-GUI
+```
 
- ```cd ffuf-GUI```
+Open `FUZZ.html` in your browser. To serve it locally instead:
 
-📌 Start the application
+```bash
+python -m http.server 8000
+```
 
-- Open index.html in a browser or deploy on a local server.
+Then visit `http://localhost:8000/FUZZ.html`.
 
-## 🖥️ Supported Platforms
+> Serving over HTTP is recommended so that uploaded wordlists and bundled wordlist files load reliably across browsers.
 
-OS          | Support Level
-------------|--------------
-🐧 Linux   | Excellent
-🖥️ Windows | Excellent
-🍏 MacOS   | Excellent
-📱 Android | Excellent (via browser)
+### Usage
 
+1. Enter a URL pattern containing `$AP`, for example `https://$AP.example.com` or `https://example.com/$AP`.
+2. Choose a wordlist source:
+   - **Write your own wordlist** — one entry per line.
+   - **Upload Wordlist File** — select a `.txt` file with one entry per line.
+   - **Use Default Wordlist** — pick `sublist`, `phplist`, or `supperlist`.
+3. Click **Start Fuzzing**.
+4. Watch the status codes populate in the results panel; `200` and `403` responses appear in the highlighted findings section.
+5. Click **Stop Fuzzing** to end the run early.
 
-## 🚀 Usage
+Use only against systems you own or have explicit written permission to test.
 
-1️⃣ Open WebFuzz in a browser.
+## Project Structure
 
-2️⃣ Enter the target URL.
+```text
+ffuf-GUI/
+├── FUZZ.html        # Interface and wordlist controls
+├── style.css        # Layout and result styling
+├── script.js        # Fuzzing loop, fetch logic and result rendering
+└── phplist.txt      # Bundled default wordlist
+```
 
-3️⃣ Select the desired fuzzing parameters.
+## Common Issues
 
-4️⃣ Start the fuzzing process.
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| "Invalid URL" | Incorrect input format | Ensure the URL includes a scheme (e.g. `https://`) and the `$AP` placeholder |
+| "No results found" | No matching responses | Try a different wordlist or URL pattern |
+| Slow performance | Large wordlist / slow target | Use a smaller wordlist or stop the run and refine the scan |
+| Wordlists do not load | Page opened via `file://` | Serve the folder over HTTP (see Installation) |
 
-5️⃣ Analyze and export the results.
+## Disclaimer
 
-## ⚠️ Common Issues & Solutions
+This tool is intended for educational and ethical security testing only. Use it exclusively against systems you own or have explicit written permission to test. The author is not responsible for misuse or any legal consequences. Comply with all applicable laws.
 
-Issue                   | Cause                       | Solution
-------------------------|-----------------------------|---------
-❌ "Invalid URL"       | Incorrect input format      | Ensure correct URL syntax (e.g., http://example.com)
-🔍 "No results found"  | No matching responses       | Try a different wordlist or fuzzing parameter
-🐢 "Slow performance"  | High concurrency settings   | Reduce request threads for better stability
+## Contributing
 
-## ❗ Disclaimer
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow the [Code of Conduct](CODE_OF_CONDUCT.md). For security issues, see [SECURITY.md](SECURITY.md).
 
-⚠️ This tool is developed for educational and ethical testing purposes only. The author is not responsible for any misuse or legal consequences. Use responsibly and comply with all applicable laws.
+## License
 
-## [~] Find Me on :
+Released under the [MIT License](LICENSE) — Copyright (c) 2026 Aarav Shah.
 
-- [![Github](https://img.shields.io/badge/Github-Aarav-white?style=for-the-badge&logo=github)](https://github.com/aaravshah1311/)
+## Author
 
-- [![Portfolio](https://img.shields.io/badge/Portfolio-Aarav-red?style=for-the-badge)](https://aaravshah1311.is-great.net)
-
-
-
-
-
-
-
-
+**Aarav Shah** — [github.com/aaravshah1311](https://github.com/aaravshah1311)
