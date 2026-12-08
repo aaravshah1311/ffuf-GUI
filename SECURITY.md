@@ -16,7 +16,7 @@ Please **do not** report security vulnerabilities through public GitHub issues.
 Instead, use one of the following private channels:
 
 - Open a private advisory via **Security → Advisories → Report a vulnerability** on GitHub.
-- Email the maintainer at **shahaaravpargs@gmail.com**.
+- Email the maintainer at **ap.aaravshah1311@gmail.com**.
 
 Please include as much detail as possible:
 
